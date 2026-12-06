@@ -1,0 +1,119 @@
+/* styles/animations.css — glow cycles, twinkles, particle loops, modal transitions */
+
+@keyframes twinkle {
+  0%   { opacity: .5; transform: translate(-50%, -50%) scale(.85); filter: brightness(1); }
+  60%  { opacity: 1; }
+  100% { opacity: 1;  transform: translate(-50%, -50%) scale(1.15); filter: brightness(1.5) saturate(1.3); }
+}
+
+@keyframes flashMulti {
+  0%   { opacity: 1;  filter: hue-rotate(0deg) brightness(1.5); transform: translate(-50%, -50%) scale(1.25); }
+  50%  { opacity: .3; filter: hue-rotate(180deg) brightness(1); transform: translate(-50%, -50%) scale(.9); }
+  100% { opacity: 1;  filter: hue-rotate(360deg) brightness(1.6); transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50%      { transform: translate(-50%, calc(-50% - 8px)); }
+}
+
+@keyframes pinPulse {
+  0%   { transform: scale(.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes dropIn {
+  0%   { transform: translate(-50%, -160%) scale(.6); opacity: 0; }
+  70%  { transform: translate(-50%, -44%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+.placement-pin.drop { animation: dropIn .45s var(--ease); }
+
+@keyframes popIn {
+  0%   { transform: scale(.3); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cardSwap {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes noteNudge {
+  0%, 92%, 100% { box-shadow: none; }
+  95% { box-shadow: 0 0 0 2px rgba(255, 215, 0, .45), 0 0 30px rgba(255, 215, 0, .3); }
+}
+
+/* Newly hung ornament: intense gold pulse during the reveal */
+@keyframes goldPulse {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 215, 0, 1)) drop-shadow(0 0 28px rgba(255, 190, 0, .9)); }
+  50%      { filter: drop-shadow(0 0 34px rgba(255, 215, 0, 1)) drop-shadow(0 0 60px rgba(255, 200, 0, .9)) drop-shadow(0 0 10px #fff); }
+}
+.tree-ornament.just-hung { animation: goldPulse 1.1s ease-in-out infinite; }
+.tree-ornament.just-hung img { animation: dropSwing 1.6s var(--ease) both, sway 5s ease-in-out 1.6s infinite; }
+@keyframes dropSwing {
+  0%   { transform: translateY(-120%) rotate(0); opacity: 0; }
+  50%  { transform: translateY(0) rotate(10deg); opacity: 1; }
+  75%  { transform: rotate(-6deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Gentle shimmer once the page is ready */
+@keyframes silverShimmer {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(225, 238, 255, 1)) drop-shadow(0 0 18px rgba(170, 205, 255, .7)); }
+  50%      { filter: drop-shadow(0 0 14px rgba(240, 248, 255, 1)) drop-shadow(0 0 32px rgba(190, 220, 255, .95)); }
+}
+@keyframes goldShimmer {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 215, 0, 1)) drop-shadow(0 0 26px rgba(255, 190, 0, .8)); }
+  50%      { filter: drop-shadow(0 0 22px rgba(255, 215, 0, 1)) drop-shadow(0 0 46px rgba(255, 200, 0, .95)); }
+}
+body.ready .tree-ornament.peer { animation: silverShimmer 3.6s ease-in-out infinite; animation-delay: var(--sway-delay, 0s); }
+body.ready .tree-ornament.self:not(.just-hung) { animation: goldShimmer 2.4s ease-in-out infinite; }
+
+/* ─── Flow C: Midnight Magic ───────────────────────────────────────────── */
+@keyframes midnightGlowSilver {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(220, 235, 255, 1)); }
+  50%      { filter: drop-shadow(0 0 32px rgba(255, 240, 200, 1)) drop-shadow(0 0 12px #fff); }
+}
+@keyframes midnightGlowGold {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1)); }
+  50%      { filter: drop-shadow(0 0 24px rgba(255, 215, 0, 1)) drop-shadow(0 0 8px #fff); }
+}
+body.midnight-magic .tree-ornament.peer { animation: midnightGlowSilver .9s ease-in-out infinite !important; }
+body.midnight-magic .tree-ornament.self { animation: midnightGlowGold .9s ease-in-out infinite !important; }
+body.midnight-magic .bulb {
+  animation: flashMulti .38s steps(3, jump-none) infinite alternate;
+  animation-delay: calc(var(--d) / 6);
+  background: radial-gradient(circle at 45% 40%, #fff 0 18%, #FFD700 40%, transparent 72%);
+  box-shadow: 0 0 26px 8px rgba(255, 200, 60, .85);
+}
+body.midnight-magic .cd-box span { color: #b8860b; text-shadow: 0 0 10px rgba(255, 215, 0, .9); }
+body.midnight-magic #stage { animation: roomFlash 1.2s ease-in-out infinite alternate; }
+@keyframes roomFlash {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.12) saturate(1.15); }
+}
+
+/* Post-event "New Year Mode" — stronger permanent sparkle */
+body.new-year-mode .bulb { animation-duration: 1.2s; }
+body.new-year-mode .tree-ornament.peer { filter: drop-shadow(0 0 12px rgba(255, 240, 210, 1)) drop-shadow(0 0 26px rgba(255, 220, 150, .8)); }
+
+#confetti-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 80;
+}
+
+.celebration-card { background: linear-gradient(160deg, rgba(40, 30, 70, .82), rgba(20, 15, 40, .78)); color: #fff6dc; border-color: rgba(255, 215, 0, .45); }
+.celebration-card h2 { color: var(--gold); text-shadow: 0 0 18px rgba(255, 215, 0, .6); }
+.celebrate-emoji { animation: popIn .6s var(--ease); }
