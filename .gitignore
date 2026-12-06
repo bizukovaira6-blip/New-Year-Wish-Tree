@@ -1,0 +1,15 @@
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.local
+
+# Tooling & scratch
+.claude/
+.vscode/
+node_modules/
+_shots/
+_measure/
+_prof/
+.DS_Store
+Thumbs.db
