@@ -7,8 +7,8 @@
 //  private, EMPTY localStorage tree (nothing is shared or pre-filled) and logs
 //  a warning in the console. Fill them in before deploying.
 // ─────────────────────────────────────────────────────────────────────────────
-export const SUPABASE_URL = 'YOUR_SUPABASE_URL';          // e.g. 'https://abcdefgh.supabase.co'
-export const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // the public "anon" key (never the service_role key!)
+export const SUPABASE_URL = 'https://jnbvxadwdoveucdrvimx.supabase.co';          // e.g. 'https://abcdefgh.supabase.co'
+export const SUPABASE_ANON_KEY = 'sb_publishable_fOxK9o9NyJvCIKnv1v_UBA_YyqIJCrQ'; // the public "anon" key (never the service_role key!)
 
 export function isSupabaseConfigured() {
   return /^https:\/\/.+/.test(SUPABASE_URL) &&
